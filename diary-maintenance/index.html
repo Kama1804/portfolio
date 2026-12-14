@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kamaputra's diary: photos and personal logs. Bonus stage currently locked for maintenance.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B0C0E">
+  <title>My Diary — Bonus Stage Locked</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --asphalt: #0B0C0E; --steel: #15171B; --wire: #2C3038; --bone: #E6E4DD;
+      --ash: #8B909A; --lime: #C6FF00; --rust: #E63926;
+      --f-display: "Archivo Black", "Arial Black", sans-serif;
+      --f-pixel: "Silkscreen", "Courier New", monospace;
+      --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100dvh; display: flex; flex-direction: column;
+      background: var(--asphalt); color: var(--bone);
+      font: 400 14px/1.75 var(--f-mono); -webkit-font-smoothing: antialiased;
+    }
+    body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; }
+    body::before {
+      background-image:
+        linear-gradient(to right, rgba(44,48,56,.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(44,48,56,.45) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at 50% 45%, #000 25%, transparent 80%);
+    }
+    body::after { z-index: 9; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.04) 0 1px, transparent 1px 3px); }
+
+    .hazard {
+      position: relative; z-index: 1; overflow: hidden;
+      background: var(--rust); color: var(--asphalt);
+      border-bottom: 2px solid #000;
+      font: 700 clamp(12px, 1.6vw, 15px)/1 var(--f-pixel); letter-spacing: .12em;
+      padding: 14px 0; white-space: nowrap;
+    }
+    .hazard-track { display: inline-flex; gap: 48px; animation: marquee 22s linear infinite; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    main { position: relative; z-index: 1; flex: 1; display: grid; place-items: center; padding: 40px 16px; }
+    .terminal {
+      position: relative; width: min(720px, 100%);
+      background: var(--steel); border: 1px solid var(--wire); border-radius: 2px;
+      box-shadow: 8px 8px 0 #000;
+    }
+    .terminal::before {
+      content: ""; position: absolute; inset: -1px; pointer-events: none;
+      --c: var(--lime); --l: 10px; --t: 2px;
+      background:
+        linear-gradient(var(--c) 0 0) top left / var(--l) var(--t), linear-gradient(var(--c) 0 0) top left / var(--t) var(--l),
+        linear-gradient(var(--c) 0 0) top right / var(--l) var(--t), linear-gradient(var(--c) 0 0) top right / var(--t) var(--l),
+        linear-gradient(var(--c) 0 0) bottom left / var(--l) var(--t), linear-gradient(var(--c) 0 0) bottom left / var(--t) var(--l),
+        linear-gradient(var(--c) 0 0) bottom right / var(--l) var(--t), linear-gradient(var(--c) 0 0) bottom right / var(--t) var(--l);
+      background-repeat: no-repeat;
+    }
+    .bar {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 12px 18px; border-bottom: 1px solid var(--wire);
+      font: 400 11px/1.4 var(--f-pixel); letter-spacing: .1em; color: var(--ash);
+    }
+    .bar .err { color: var(--rust); }
+    .body { padding: clamp(20px, 4vw, 36px); }
+    h1 {
+      margin: 0 0 6px; font: 400 clamp(26px, 4.4vw, 44px)/1 var(--f-display);
+      letter-spacing: -.02em; text-transform: uppercase;
+      text-shadow: -2px 0 rgba(230,57,38,.75), 2px 0 rgba(0,229,255,.6);
+    }
+    .sub { margin: 0 0 24px; color: var(--ash); }
+    .log {
+      margin: 0 0 26px; padding: 16px 18px; min-height: 9.5em;
+      background: var(--asphalt); border: 1px solid var(--wire);
+      font: 400 13px/1.85 var(--f-mono); list-style: none;
+    }
+    .log li { color: var(--bone); }
+    .log .ok { color: var(--lime); }
+    .log .wip { color: #F2A93B; }
+    .log .err { color: var(--rust); }
+    .log li[hidden] { display: none; }
+    .caret { display: inline-block; width: .6em; height: 1.05em; margin-bottom: -.2em; background: var(--lime); animation: blink 520ms steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .progress-label { display: flex; justify-content: space-between; font: 400 11px/1 var(--f-pixel); letter-spacing: .1em; color: var(--ash); margin-bottom: 8px; }
+    .progress-label b { color: var(--lime); font-weight: 400; font-variant-numeric: tabular-nums; }
+    .progress {
+      display: grid; grid-template-columns: repeat(25, 1fr); gap: 3px;
+      padding: 4px; border: 2px solid var(--wire); background: var(--asphalt);
+    }
+    .progress i { height: 18px; background: var(--steel); }
+    .progress i.on { background: var(--lime); }
+
+    .actions { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px;
+      background: var(--lime); color: var(--asphalt);
+      border: 2px solid var(--lime); border-radius: 2px; box-shadow: 4px 4px 0 #000;
+      font: 400 13px/1 var(--f-pixel); letter-spacing: .06em; text-decoration: none;
+      transition: transform .08s, box-shadow .08s;
+    }
+    .btn:hover { background: #d6ff40; }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+    .btn:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+
+    footer {
+      position: relative; z-index: 1; padding: 14px 16px; text-align: center;
+      border-top: 1px solid var(--wire);
+      font: 400 11px/1.6 var(--f-pixel); letter-spacing: .08em; color: var(--ash);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hazard" role="alert">
+    <div class="hazard-track" aria-hidden="true">
+      <span>//// WARNING :: BONUS STAGE LOCKED ////</span><span>//// WARNING :: BONUS STAGE LOCKED ////</span>
+      <span>//// WARNING :: BONUS STAGE LOCKED ////</span><span>//// WARNING :: BONUS STAGE LOCKED ////</span>
+      <span>//// WARNING :: BONUS STAGE LOCKED ////</span><span>//// WARNING :: BONUS STAGE LOCKED ////</span>
+    </div>
+    <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Warning: bonus stage locked. The diary is under maintenance.</span>
+  </div>
+
+  <main>
+    <section class="terminal" aria-labelledby="title">
+      <div class="bar"><span>DIARY.KAMAPUTRA.SITE</span><span class="err">● MAINTENANCE</span></div>
+      <div class="body">
+        <h1 id="title">My Diary</h1>
+        <p class="sub">Photos and personal logs are on the way. This stage unlocks soon.</p>
+
+        <ol class="log" id="log" aria-label="System log">
+          <li>&gt; BOOTING DIARY_SUBDOMAIN... <span class="ok">[OK]</span></li>
+          <li>&gt; MOUNTING /memories ... <span class="ok">[OK]</span></li>
+          <li>&gt; PHOTO_ARCHIVE: <span class="wip">[UNDER CONSTRUCTION]</span></li>
+          <li>&gt; PERSONAL_LOGS: <span class="wip">[COMING SOON]</span></li>
+          <li>&gt; ACCESS: <span class="err">[DENIED — STAGE LOCKED]</span></li>
+          <li>&gt; <span class="caret" aria-hidden="true"></span></li>
+        </ol>
+
+        <div class="progress-label"><span>UNLOCK PROGRESS</span><b id="pct">42%</b></div>
+        <div class="progress" id="progress" role="progressbar" aria-label="Unlock progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42"></div>
+
+        <div class="actions">
+          <a class="btn" href="https://kamaputra.site" id="home">[ &larr; RETURN TO MAIN MENU ]</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 KAMAPUTRA KAMARUDDIN · CHECK BACK LATER</footer>
+
+  <script>
+    (() => {
+      const TARGET = 42; // change this as the diary gets closer to launch
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // While previewing with `npm run dev`, return to the local site instead of the live one.
+      if (['localhost', '127.0.0.1'].includes(location.hostname)) document.getElementById('home').href = '/';
+
+      const bar = document.getElementById('progress');
+      const pct = document.getElementById('pct');
+      const cells = Array.from({ length: 25 }, () => bar.appendChild(document.createElement('i')));
+      const fill = n => {
+        cells.forEach((c, i) => c.classList.toggle('on', i < Math.round(n / 4)));
+        pct.textContent = n + '%';
+      };
+      bar.setAttribute('aria-valuenow', TARGET);
+
+      const lines = [...document.querySelectorAll('#log li')];
+      if (reduced) { fill(TARGET); return; }
+
+      // #2 typewriter boot log: each line types out (40–60ms/char, 150ms after punctuation)
+      const caretLine = lines.pop();
+      caretLine.hidden = true;
+      const html = lines.map(l => l.innerHTML);
+      lines.forEach(l => { l.setAttribute('aria-label', l.textContent); l.textContent = ''; });
+      let li = 0;
+      (function typeLine() {
+        if (li >= lines.length) { caretLine.hidden = false; return; }
+        const line = lines[li];
+        const text = line.getAttribute('aria-label');
+        let ci = 0;
+        (function typeChar() {
+          if (ci >= text.length) { line.innerHTML = html[li++]; return setTimeout(typeLine, 160); }
+          const ch = text[ci++];
+          line.textContent = text.slice(0, ci);
+          setTimeout(typeChar, /[.:,]/.test(ch) ? 150 : 40 + Math.random() * 20);
+        })();
+      })();
+
+      // pixel progress bar counts up to the target
+      let n = 0;
+      const t = setInterval(() => { fill(++n); if (n >= TARGET) clearInterval(t); }, 1400 / TARGET);
+    })();
+  </script>
+</body>
+</html>

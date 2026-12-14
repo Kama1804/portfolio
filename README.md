@@ -5,42 +5,49 @@
 🌐 **Live Website:** [Portfolio](https://kamaputra.site/)
 
 ---
+## 🎮 Design
+
+Retro 2000s console main menu × Pixel Nu-Metal HUD: matte, hard-edged, high-contrast, with animated pixel-art stage previews.
+
+Controls: `↑/↓` move · `Enter` select · `Esc` back · `M` toggle sound effects. Gamepads work too: D-pad move · `A` select · `B` back.
+
+---
 ## 📂 Project Structure
 
 ```text
 kamaputra-portfolio/
-│
-├── index.html                   # Main single-page portfolio markup
-├── README.md                    # Project documentation
-├── .gitignore                   # Git ignore rules
-│
-└── assets/
-    ├── css/
-    │   └── style.css            # Responsive styles and theme system
-    ├── js/
-    │   ├── main.js              # Navigation, dialog logic & base data
-    │   └── repo.js              # Dynamic repo links & case study loader
-    └── images/
-        ├── icon.jpg             # Profile icon asset
-        ├── icon-rounded.png     # Circular transparent favicon
-        ├── kama.jpeg            # Portrait photo
-        ├── forecast.jpg         # Forecast project preview
-        ├── Dashboard_Overview.png# Power BI dashboard screenshot
-        └── Brain.jpg            # MRI scan project preview
+├── astro.config.mjs             # Astro + React + Tailwind config
+├── src/
+│   ├── data/portfolio.ts        # ALL content: projects, skills, education, contact, menu
+│   ├── layouts/HudLayout.astro  # HUD bar, control strip, SFX toggle, keyboard shortcuts
+│   ├── pages/                   # index, projects, about, skills, credentials, contact
+│   ├── components/              # GameMenu, ProjectsBoard, LoadoutBoard, TrophiesBoard, ContactTerminal + text FX
+│   ├── styles/global.css        # Tailwind v4 theme tokens + component styles
+│   └── utils/                   # sfx.ts (sound effects, off by default) · gamepad.ts (controller support)
+├── public/
+│   ├── CNAME                    # kamaputra.site
+│   └── assets/images/           # forecast.jpg, Dashboard_Overview.png, Brain.jpg, kama.jpeg, icon.jpg …
+├── scripts/pixel-art.py         # Generates the animated F1 pixel-art previews
+├── diary-maintenance/index.html # Standalone page for diary.kamaputra.site
+└── .github/workflows/deploy.yml # Builds & deploys to GitHub Pages (see "Going live")
 ```
 
 ---
 
 ## 💻 Running Locally
 
-No build tools or package managers required. Simply open `index.html` in any modern web browser or serve it with a local static server:
+Requires Node.js 20+.
 
 ```bash
-# Using Python
-python -m http.server 8000
-
-# Using Node.js (npx)
-npx serve .
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # type-check + production build into dist/
 ```
 
-Then visit `http://localhost:8000` in your browser.
+---
+
+## 🚀 Going live (when the redesign is approved)
+
+1. Merge `redesign/pixel-nu-metal` into `main`.
+2. **Before or right after the merge:** GitHub repo → Settings → Pages → Source → **GitHub Actions**. (The site now needs a build step, so the old "deploy from branch" setting would serve a blank site.)
+3. The workflow builds and publishes automatically on every push to `main`. `public/CNAME` keeps the `kamaputra.site` domain.

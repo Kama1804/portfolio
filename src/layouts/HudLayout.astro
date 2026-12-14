@@ -1,0 +1,95 @@
+---
+import '@fontsource/archivo-black';
+import '@fontsource/silkscreen/400.css';
+import '@fontsource/silkscreen/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Home has no back link and no Esc-to-menu. */
+  home?: boolean;
+}
+
+const {
+  title,
+  description = 'Kamaputra Kamaruddin — final-year Computer Science (Hons.) student at UNISEL working in data analytics, machine learning and backend development.',
+  home = false
+} = Astro.props;
+const fullTitle = title ? `${title} — Kamaputra Kamaruddin` : 'Kamaputra Kamaruddin — Portfolio';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B0C0E" />
+    <title>{fullTitle}</title>
+    <link rel="icon" type="image/png" href="/assets/images/icon-rounded.png" />
+    <link rel="apple-touch-icon" href="/assets/images/icon-rounded.png" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="fx-grid" aria-hidden="true"></div>
+    <div class="fx-scan" aria-hidden="true"></div>
+
+    <header class="hud">
+      <a class="hud-brand" href="/" aria-label="Kamaputra, main menu">
+        <img src="/assets/images/icon.jpg" alt="" width="32" height="32" />
+        <span>KAMAPUTRA</span>
+      </a>
+      {!home && (
+        <a class="hud-back" href="/">[ <span class="arrow" aria-hidden="true">←</span> BACK TO MAIN MENU ]</a>
+      )}
+      <button class="sfx-toggle" type="button" aria-pressed="false" aria-label="Sound effects" id="sfx-toggle">
+        [ SFX: <span>OFF</span> ]
+      </button>
+    </header>
+
+    <main id="main" class="stage" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="controls">
+      <p class="controls-keys" aria-hidden="true">
+        <span class="keys-kb"><kbd>↑/↓</kbd> MOVE <kbd>ENTER</kbd> SELECT <kbd>ESC</kbd> BACK <kbd>M</kbd> SFX</span>
+        <span class="keys-pad"><kbd>D-PAD</kbd> MOVE <kbd>A</kbd> SELECT <kbd>B</kbd> BACK <span class="pad-on">● PAD</span></span>
+      </p>
+      <p>© 2026 KAMAPUTRA KAMARUDDIN</p>
+    </footer>
+
+    <script>
+      import { isSfxOn, toggleSfx, play, SFX_EVENT } from '../utils/sfx';
+      import { initGamepad } from '../utils/gamepad';
+
+      initGamepad();
+
+      const btn = document.getElementById('sfx-toggle') as HTMLButtonElement;
+      const render = () => {
+        const on = isSfxOn();
+        btn.setAttribute('aria-pressed', String(on));
+        btn.querySelector('span')!.textContent = on ? 'ON' : 'OFF';
+      };
+      render();
+      btn.addEventListener('click', toggleSfx);
+      window.addEventListener(SFX_EVENT, render);
+
+      const isHome = location.pathname === '/';
+      document.addEventListener('keydown', (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        const tag = (e.target as HTMLElement).tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'm' || e.key === 'M') return void toggleSfx();
+        if (e.key === 'Escape' && !isHome && !document.querySelector('dialog[open]')) {
+          play('back');
+          location.href = '/';
+        }
+      });
+    </script>
+  </body>
+</html>

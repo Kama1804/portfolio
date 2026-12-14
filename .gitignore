@@ -21,3 +21,10 @@ ehthumbs_vista.db
 scratch/
 *.log
 screenshot*.png
+
+# Astro / Node
+node_modules/
+dist/
+.astro/
+.env
+.backup-before-upgrades/

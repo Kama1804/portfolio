@@ -1,0 +1,15 @@
+---
+import HudLayout from '../layouts/HudLayout.astro';
+import ScrambleDecode from '../components/ScrambleDecode';
+import ProjectsBoard from '../components/ProjectsBoard';
+import { projects } from '../data/portfolio';
+---
+
+<HudLayout title="Missions" description="Projects by Kamaputra Kamaruddin: sales forecasting, cost-of-living analytics, brain tumor detection and a bilingual maths workbook.">
+  <header class="screen-head">
+    <p class="kicker">01 // SELECT A MISSION</p>
+    <ScrambleDecode client:load text="// MISSIONS" />
+    <p class="lede">Four case files across forecasting, business intelligence, computer vision and edtech. Open one for the full briefing.</p>
+  </header>
+  <ProjectsBoard client:load projects={projects} />
+</HudLayout>

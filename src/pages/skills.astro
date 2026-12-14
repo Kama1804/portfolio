@@ -1,0 +1,17 @@
+---
+import HudLayout from '../layouts/HudLayout.astro';
+import ScrambleDecode from '../components/ScrambleDecode';
+import LoadoutBoard from '../components/LoadoutBoard';
+import { loadout, missionsFor } from '../data/portfolio';
+
+const crates = loadout.map((c) => ({ title: c.title, items: c.items.map((name) => ({ name, missions: missionsFor(name) })) }));
+---
+
+<HudLayout title="Loadout" description="Kamaputra Kamaruddin's technical skills: languages, data, AI/ML, web, databases and deployment tools.">
+  <header class="screen-head">
+    <p class="kicker">03 // EQUIPMENT</p>
+    <ScrambleDecode client:load text="// LOADOUT" />
+    <p class="lede">The tools I reach for, sorted into crates. Items with a <span class="field-key" aria-hidden="true"></span><span class="sr-only">marker</span> are field-tested: select one to see the missions it was used in.</p>
+  </header>
+  <LoadoutBoard client:load crates={crates} />
+</HudLayout>
