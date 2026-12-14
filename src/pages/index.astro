@@ -1,0 +1,33 @@
+---
+import HudLayout from '../layouts/HudLayout.astro';
+import GameMenu from '../components/GameMenu';
+import RgbGlitchText from '../components/RgbGlitchText';
+import TypewriterText from '../components/TypewriterText';
+import { profile, stages } from '../data/portfolio';
+
+// Locally, the diary link opens the standalone maintenance page served by the dev server.
+const menu = stages.map((s) => (s.key === 'diary' && import.meta.env.DEV ? { ...s, href: '/diary-maintenance/' } : s));
+---
+
+<HudLayout home>
+  <section class="screen-home" aria-labelledby="home-title">
+    <div>
+      <p class="kicker">// PLAYER 1 · PRESS START</p>
+      <RgbGlitchText client:load id="home-title" lines={['KAMAPUTRA', 'KAMARUDDIN']} />
+      <TypewriterText client:load className="role" text={profile.role} />
+      <p class="blurb">{profile.blurb}</p>
+    </div>
+    <GameMenu client:load stages={menu} />
+  </section>
+</HudLayout>
+
+<style>
+  /* the menu island renders nav + monitor; place them in the two columns */
+  .screen-home { grid-template-areas: 'intro monitor' 'menu monitor'; align-content: center; row-gap: 0; }
+  .screen-home > div { grid-area: intro; align-self: end; }
+  .screen-home :global(.menu) { grid-area: menu; align-self: start; }
+  .screen-home :global(.monitor) { grid-area: monitor; }
+  @media (max-width: 860px) {
+    .screen-home { grid-template-areas: 'intro' 'menu'; }
+  }
+</style>

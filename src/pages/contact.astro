@@ -1,0 +1,15 @@
+---
+import HudLayout from '../layouts/HudLayout.astro';
+import ScrambleDecode from '../components/ScrambleDecode';
+import ContactTerminal from '../components/ContactTerminal';
+import { contact } from '../data/portfolio';
+---
+
+<HudLayout title="Comms" description="Contact Kamaputra Kamaruddin by email, LinkedIn or GitHub.">
+  <div class="comms brackets">
+    <p class="kicker">05 // OPEN CHANNEL</p>
+    <ScrambleDecode client:load text="// COMMS" />
+    <p class="lede">I'm open to roles in software development, data analytics, data science and related technology. Send a transmission.</p>
+    <ContactTerminal client:load {...contact} />
+  </div>
+</HudLayout>

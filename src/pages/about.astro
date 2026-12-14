@@ -1,0 +1,28 @@
+---
+import HudLayout from '../layouts/HudLayout.astro';
+import ScrambleDecode from '../components/ScrambleDecode';
+import { profile } from '../data/portfolio';
+---
+
+<HudLayout title="Player Profile" description="About Kamaputra Kamaruddin, final-year Computer Science (Hons.) student at UNISEL.">
+  <div class="profile-grid">
+    <div>
+      <header class="screen-head">
+        <p class="kicker">02 // CHARACTER SELECT</p>
+        <ScrambleDecode client:load text="// PLAYER PROFILE" />
+      </header>
+      <dl class="stat-sheet">
+        {profile.stats.map(([k, v]) => (
+          <div><dt>{k}</dt><dd class={k === 'STATUS' ? 'ok' : undefined}>{v}</dd></div>
+        ))}
+      </dl>
+      <div class="bio">
+        {profile.bio.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+    <figure class="portrait brackets">
+      <img src={profile.portrait} alt="Portrait of Kamaputra Kamaruddin" width="1080" height="810" />
+      <figcaption>{profile.playerId}</figcaption>
+    </figure>
+  </div>
+</HudLayout>
