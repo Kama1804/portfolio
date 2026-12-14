@@ -1,6 +1,6 @@
-# Kamaputra Kamaruddin — Portfolio
+# Kamaputra — Portfolio
 
-> Personal portfolio of Kamaputra Kamaruddin — final-year Bachelor of Computer Science (Hons.) student at Universiti Selangor (UNISEL), focused on data analytics, machine learning, and backend technology solutions.
+> Personal portfolio of Kamaputra — final-year Bachelor of Computer Science (Hons.) student at Universiti Selangor (UNISEL), focused on data analytics, machine learning, and backend technology solutions.
 
 🌐 **Live Website:** [Portfolio](https://kamaputra.site/)
 

@@ -7,7 +7,7 @@ import { loadout, missionsFor } from '../data/portfolio';
 const crates = loadout.map((c) => ({ title: c.title, items: c.items.map((name) => ({ name, missions: missionsFor(name) })) }));
 ---
 
-<HudLayout title="Loadout" description="Kamaputra Kamaruddin's technical skills: languages, data, AI/ML, web, databases and deployment tools.">
+<HudLayout title="Loadout" description="Kamaputra's technical skills: languages, data, AI/ML, web, databases and deployment tools.">
   <header class="screen-head">
     <p class="kicker">03 // EQUIPMENT</p>
     <ScrambleDecode client:load text="// LOADOUT" />

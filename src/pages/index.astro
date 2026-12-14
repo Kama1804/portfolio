@@ -13,7 +13,7 @@ const menu = stages.map((s) => (s.key === 'diary' && import.meta.env.DEV ? { ...
   <section class="screen-home" aria-labelledby="home-title">
     <div>
       <p class="kicker">// PLAYER 1 · PRESS START</p>
-      <RgbGlitchText client:load id="home-title" lines={['KAMAPUTRA', 'KAMARUDDIN']} />
+      <RgbGlitchText client:load id="home-title" lines={['KAMAPUTRA']} />
       <TypewriterText client:load className="role" text={profile.role} />
       <p class="blurb">{profile.blurb}</p>
     </div>

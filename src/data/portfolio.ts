@@ -31,14 +31,14 @@ export interface Achievement {
 }
 
 export const profile = {
-  name: 'Kamaputra Kamaruddin',
+  name: 'Kamaputra',
   role: '> DATA ANALYTICS // ML // BACKEND DEVELOPER',
   blurb:
     'Final-year Computer Science (Hons.) student at UNISEL. I turn raw data into insight, train models that hold up, and build the backend that ships them.',
   portrait: '/assets/images/kama.jpeg',
   playerId: 'ID: 55 // KAMA_ALPHONSO',
   stats: [
-    ['NAME', 'Kamaputra Kamaruddin'],
+    ['NAME', 'Kamaputra'],
     ['CLASS', 'B.Sc. Computer Science (Hons.) · Final year'],
     ['GUILD', 'Universiti Selangor (UNISEL)'],
     ['SPEC', 'Data analytics · Machine learning · Backend Development'],

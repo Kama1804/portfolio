@@ -6,6 +6,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
+import { contact } from '../data/portfolio';
 
 interface Props {
   title?: string;
@@ -16,10 +17,36 @@ interface Props {
 
 const {
   title,
-  description = 'Kamaputra Kamaruddin — final-year Computer Science (Hons.) student at UNISEL working in data analytics, machine learning and backend development.',
+  description = 'Kamaputra — final-year Computer Science (Hons.) student at UNISEL working in data analytics, machine learning and backend development. Projects, skills and contact.',
   home = false
 } = Astro.props;
-const fullTitle = title ? `${title} — Kamaputra Kamaruddin` : 'Kamaputra Kamaruddin — Portfolio';
+const fullTitle = title ? `${title} — Kamaputra` : 'Kamaputra — Data Analytics, ML & Backend Developer';
+
+// SEO: one canonical URL per page, plus link-preview (Open Graph / X) tags.
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og-image.png', Astro.site).href;
+
+// Structured data (home only) so Google knows who the site is about.
+const jsonLd = home
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebSite', '@id': `${Astro.site}#website`, url: `${Astro.site}`, name: 'Kamaputra', inLanguage: 'en' },
+        {
+          '@type': 'Person',
+          '@id': `${Astro.site}#person`,
+          name: 'Kamaputra',
+          url: `${Astro.site}`,
+          image: new URL('/assets/images/kama.jpeg', Astro.site).href,
+          jobTitle: 'Data Analytics, Machine Learning & Backend Developer',
+          description,
+          alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universiti Selangor (UNISEL)' },
+          knowsAbout: ['Data analytics', 'Machine learning', 'Computer vision', 'Backend development', 'Python', 'SQL', 'Power BI'],
+          sameAs: [contact.linkedin, contact.github]
+        }
+      ]
+    }
+  : null;
 ---
 
 <!doctype html>
@@ -27,9 +54,29 @@ const fullTitle = title ? `${title} — Kamaputra Kamaruddin` : 'Kamaputra Kamar
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <meta name="theme-color" content="#0B0C0E" />
     <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Kamaputra" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="theme-color" content="#0B0C0E" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kamaputra" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kamaputra — data analytics, machine learning and backend developer portfolio" />
+    <meta property="og:locale" content="en_MY" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <link rel="icon" type="image/png" href="/assets/images/icon-rounded.png" />
     <link rel="apple-touch-icon" href="/assets/images/icon-rounded.png" />
   </head>
@@ -60,7 +107,7 @@ const fullTitle = title ? `${title} — Kamaputra Kamaruddin` : 'Kamaputra Kamar
         <span class="keys-kb"><kbd>↑/↓</kbd> MOVE <kbd>ENTER</kbd> SELECT <kbd>ESC</kbd> BACK <kbd>M</kbd> SFX</span>
         <span class="keys-pad"><kbd>D-PAD</kbd> MOVE <kbd>A</kbd> SELECT <kbd>B</kbd> BACK <span class="pad-on">● PAD</span></span>
       </p>
-      <p>© 2026 KAMAPUTRA KAMARUDDIN</p>
+      <p>© 2026 KAMAPUTRA</p>
     </footer>
 
     <script>
