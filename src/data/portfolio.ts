@@ -15,6 +15,8 @@ export interface Project {
   image?: string;
   /** GitHub link. Omit to hide the repo button. */
   repo?: string;
+  /** Live demo link. Omit to hide the demo button. */
+  demo?: string;
   metrics?: { value: string; label: string }[];
   challenges: { title: string; detail: string }[];
   outcome: string;
@@ -69,7 +71,7 @@ export const projects: Project[] = [
     summary:
       'A CSV-driven system that forecasts five days of sales per outlet, factors in weather, and turns demand into ingredient plans.',
     subtitle: 'CSV-driven forecasting and operational decision support',
-    image: '/assets/images/mcs.png',
+    image: '/assets/images/mcs.webp',
     repo: 'https://github.com/Kama1804/-coffee_forecasting_system',
     challenges: [
       { title: 'Cleaning inconsistent outlet files', detail: 'Built a CSV ETL process with column checks, invalid-row filtering and duplicate-transaction prevention.' },
@@ -138,6 +140,7 @@ export const projects: Project[] = [
     subtitle: 'Interactive maths practice and assessment for Malaysian primary schools (KSSR Tahap 1)',
     image: '/assets/images/Kira.png',
     repo: 'https://github.com/Kama1804/kiracelik-dwibahasa',
+    demo: 'https://kiracelik-dwibahasa.pages.dev',
     challenges: [
       { title: 'Feeling like a real workbook', detail: 'Topic-by-topic practice across the KSSR syllabus, with a digital scratch pad beside each question for working and long-form sums.' },
       { title: 'Giving tutors full control', detail: 'Built a question bank, a custom exam-paper builder, and review screens with half-mark grading and pass/fail decisions per pupil.' },
@@ -145,7 +148,6 @@ export const projects: Project[] = [
     ],
     outcome:
       'A live bilingual (BM/EN) platform where the year-end exam unlocks at 70% topic mastery, backed by a 78-check verification suite and Playwright end-to-end tests.',
-    note: 'Live at kiracelik-dwibahasa.pages.dev',
     cardTags: ['REACT', 'VITE', 'TAILWIND', 'CLOUDFLARE D1'],
     tech: ['JavaScript', 'React 18', 'Vite', 'Tailwind CSS', 'Cloudflare Pages Functions', 'Cloudflare D1 (SQLite)', 'Playwright']
   }

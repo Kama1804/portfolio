@@ -1,0 +1,15 @@
+---
+import HudLayout from '../layouts/HudLayout.astro';
+import ScrambleDecode from '../components/ScrambleDecode';
+---
+
+<HudLayout title="Game Over" description="This page does not exist." noindex>
+  <div class="comms brackets">
+    <p class="kicker">404 // STAGE NOT FOUND</p>
+    <ScrambleDecode client:load text="// GAME OVER" />
+    <p class="lede">This stage doesn't exist. The link may be broken or the page was moved.</p>
+    <div class="comms-links">
+      <a class="btn btn--primary" href="/">[ ← CONTINUE: MAIN MENU ]</a>
+    </div>
+  </div>
+</HudLayout>

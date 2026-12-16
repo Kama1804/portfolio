@@ -26,7 +26,7 @@ kamaputra-portfolio/
 │   └── utils/                   # sfx.ts (sound effects, off by default) · gamepad.ts (controller support)
 ├── public/
 │   ├── CNAME                    # kamaputra.site
-│   └── assets/images/           # forecast.jpg, Dashboard_Overview.png, Brain.jpg, kama.jpeg, icon.jpg …
+│   └── assets/images/           # mcs.webp, Dashboard_Overview.png, Brain.jpg, kama.jpeg, icon.jpg …
 ├── scripts/pixel-art.py         # Generates the animated F1 pixel-art previews
 ├── diary-maintenance/index.html # Standalone page for diary.kamaputra.site
 └── .github/workflows/deploy.yml # Builds & deploys to GitHub Pages (see "Going live")
@@ -36,7 +36,7 @@ kamaputra-portfolio/
 
 ## 💻 Running Locally
 
-Requires Node.js 20+.
+Requires Node.js 22.23.4+ (Astro 7).
 
 ```bash
 npm install

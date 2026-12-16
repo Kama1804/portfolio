@@ -98,6 +98,9 @@ export default function ProjectsBoard({ projects }: { projects: Project[] }) {
                 {current.repo && (
                   <a className="btn btn--primary" href={current.repo} target="_blank" rel="noopener noreferrer">[ ★ VIEW GITHUB REPO ↗ ]</a>
                 )}
+                {current.demo && (
+                  <a className="btn" href={current.demo} target="_blank" rel="noopener noreferrer">[ ▶ LIVE DEMO ↗ ]</a>
+                )}
                 <button className="btn" type="button" onClick={close}>[ CLOSE ]</button>
               </div>
             </div>
