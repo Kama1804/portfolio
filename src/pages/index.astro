@@ -4,9 +4,6 @@ import GameMenu from '../components/GameMenu';
 import RgbGlitchText from '../components/RgbGlitchText';
 import TypewriterText from '../components/TypewriterText';
 import { profile, stages } from '../data/portfolio';
-
-// Locally, the diary link opens the standalone maintenance page served by the dev server.
-const menu = stages.map((s) => (s.key === 'diary' && import.meta.env.DEV ? { ...s, href: '/diary-maintenance/' } : s));
 ---
 
 <HudLayout home>
@@ -17,7 +14,7 @@ const menu = stages.map((s) => (s.key === 'diary' && import.meta.env.DEV ? { ...
       <TypewriterText client:load className="role" text={profile.role} />
       <p class="blurb">{profile.blurb}</p>
     </div>
-    <GameMenu client:load stages={menu} />
+    <GameMenu client:load stages={stages} />
   </section>
 </HudLayout>
 

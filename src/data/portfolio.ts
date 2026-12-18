@@ -216,8 +216,8 @@ export const stages: Stage[] = [
     preview: { title: '05 // COMMS', image: '/assets/images/pixel/f1-radio.svg', stats: [['SEEKING', 'SOFTWARE DEV · DATA ROLES'], ['LINKS', 'EMAIL · LINKEDIN · GITHUB']] }
   },
   {
-    key: 'diary', idx: '06.', label: 'MY DIARY', meta: '', href: DIARY_URL, locked: true,
-    preview: { title: '06 // MY DIARY', big: 'BONUS STAGE LOCKED', bigCaption: 'UNDER MAINTENANCE · 42%', stats: [['PHOTO ARCHIVE', 'UNDER CONSTRUCTION'], ['PERSONAL LOGS', 'COMING SOON']] }
+    key: 'diary', idx: '06.', label: 'MY GARAGE DIARY', meta: 'DIARY', href: DIARY_URL,
+    preview: { title: '06 // MY GARAGE DIARY', image: '/assets/images/diary-laptop.webp', stats: [['BONUS', 'WALK THE PIXEL GARAGE']] }
   }
 ];
 
