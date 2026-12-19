@@ -217,7 +217,7 @@ export const stages: Stage[] = [
   },
   {
     key: 'diary', idx: '06.', label: 'MY GARAGE DIARY', meta: 'DIARY', href: DIARY_URL,
-    preview: { title: '06 // MY GARAGE DIARY', image: '/assets/images/diary-laptop.webp', stats: [['BONUS', 'WALK THE PIXEL GARAGE']] }
+    preview: { title: '06 // MY GARAGE DIARY', image: '/assets/images/pixel/f1-race.svg', stats: [['BONUS', 'WALK THE PIXEL GARAGE']] }
   }
 ];
 

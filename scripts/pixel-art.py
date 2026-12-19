@@ -5,6 +5,7 @@ Each scene is a 64x36 pixel grid drawn with the site palette only. Frame 0 is th
 base image; later frames are drawn as small overlays shown in turn by a CSS
 steps() animation inside the SVG. Animation stops under prefers-reduced-motion.
 """
+import math
 import os
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'public', 'assets', 'images', 'pixel')
@@ -313,4 +314,61 @@ def radio(f):
 
 
 write('f1-radio.svg', 'Pixel F1 race engineer on team radio', [radio(f) for f in range(4)], 0.8)
+
+
+# ---------- 5. two cars racing wheel to wheel (diary) ----------
+CROWD = [(x * 7 + (x * x) % 5) % W for x in range(40)]  # fixed seat pattern, no randomness
+
+
+def wheel(c, x, y, f):
+    """4x4 tyre; the light spot on it turns with frame f."""
+    c.spr(x, y, [".KK.", "KKKK", "KKKK", ".KK."])
+    c.px(*[(x + 1, y + 1), (x + 2, y + 1), (x + 2, y + 2), (x + 1, y + 2)][f % 4], 'H')
+
+
+def mini_car(c, x, y, body, trim, helmet, f):
+    """23x8 side-view car facing right."""
+    c.rect(x, y, 3, 1, body)
+    c.rect(x, y + 1, 3, 1, trim)  # rear wing
+    c.rect(x + 1, y + 2, 1, 3, 'K')
+    c.rect(x + 3, y + 3, 7, 1, body)  # engine cover
+    c.rect(x + 3, y + 4, 17, 2, body)  # body
+    c.rect(x + 5, y + 5, 13, 1, trim)  # stripe
+    c.rect(x + 10, y + 1, 2, 2, helmet)
+    c.rect(x + 9, y + 1, 4, 1, 'K')  # helmet + halo
+    c.rect(x + 20, y + 5, 2, 1, body)
+    c.rect(x + 21, y + 6, 2, 1, trim)  # nose + front wing
+    c.rect(x + 3, y + 6, 17, 1, 'K')  # floor
+    wheel(c, x + 2, y + 4, f)
+    wheel(c, x + 16, y + 4, f)
+    c.px(x - 1, y + 2 + f % 2, 'L' if f % 2 else 'R')  # exhaust flicker
+
+
+def race(f):
+    c = Canvas()
+    for i, x in enumerate(CROWD):  # grandstand: rows of fans, a camera flash here and there
+        c.px(x, 1 + (i % 3) * 3, 'W')
+        c.px((x + 3) % W, 2 + (i % 3) * 3, 'H')
+    for x, y in [(9, 1), (41, 4), (27, 7), (55, 2)][f % 4:f % 4 + 1]:
+        c.px(x, y, 'B')
+    for i in range(0, W + 8, 8):  # barrier boards stream past
+        c.rect(i - (f * 4) % 8, 10, 4, 2, 'L')
+        c.rect(i - (f * 4) % 8 + 4, 10, 4, 2, 'W')
+    c.rect(0, 12, W, 1, 'K')
+    c.rect(0, 13, W, 19, 'S')  # track
+    for i in range(0, W + 8, 8):  # lane dashes
+        c.rect(i - (f * 4) % 8, 22, 4, 1, 'W')
+    for i in range(0, W + 4, 4):  # kerb
+        c.rect(i - (f * 2) % 4, 32, 2, 2, 'R')
+        c.rect(i - (f * 2) % 4 + 2, 32, 2, 2, 'B')
+    for y, x0, n in [(15, 4, 6), (19, 50, 8), (26, 44, 7), (30, 10, 9)]:  # speed lines
+        for i in range(n):
+            c.px((x0 + i - f * 4) % W, y, 'W')
+    t = 2 * math.pi * f / 8  # the two cars trade places and pull level, then drop back
+    mini_car(c, 30 + round(4 * math.sin(t)), 13, 'R', 'B', 'L', f)
+    mini_car(c, 24 + round(9 * math.sin(t + math.pi / 2)), 23, 'B', 'L', 'R', f)
+    return c
+
+
+write('f1-race.svg', 'Two pixel F1 cars racing wheel to wheel', [race(f) for f in range(8)], 0.8)
 print('ok')
